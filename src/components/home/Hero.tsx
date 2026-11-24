@@ -30,7 +30,7 @@ export function Hero() {
               tamanho="lg"
               origem="home-hero"
             >
-              Quero levar esse treinamento para meu grupo
+              Quero esse treinamento
             </WhatsAppCTA>
             <Button href="#servicos" variante="inverse" tamanho="lg">
               Descubra como posso ajudar

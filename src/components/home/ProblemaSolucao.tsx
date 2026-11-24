@@ -2,32 +2,43 @@ import { Container } from '@/components/ui/Container';
 import { Secao } from '@/components/ui/Secao';
 import styles from './home.module.css';
 
+/** Texto enviado pela Tinna em novembro de 2026. */
 export function ProblemaSolucao() {
   return (
     <Secao>
       <Container>
         <div className={styles.duasColunas}>
           <div>
-            <h2>Vocês ensaiam há anos e a segunda voz ainda não para em pé</h2>
+            <h2>Seu grupo quer cantar em harmonia, mas ainda não sabe como fazer isso acontecer?</h2>
             <p>
-              Todo mundo começa certo. No meio da música o naipe inteiro escorrega de volta
-              para a melodia principal, e ninguém sabe dizer onde exatamente perdeu.
+              Encontrar as vozes, reconhecer cada linha melódica e conseguir cantar sem
+              depender da voz principal são desafios comuns em muitos grupos vocais.
             </p>
             <p>
-              Aí a conclusão é sempre a mesma: <em>“o pessoal não tem ouvido”</em>. Só que
-              não é ouvido. É <b className={styles.destaque}>coordenação</b>, e coordenação
-              se treina.
+              Isso não acontece necessariamente por falta de ouvido musical ou de capacidade.
+              São habilidades que precisam ser desenvolvidas com orientação, exercícios
+              práticos e treinamento direcionado.
+            </p>
+            <p>
+              Com o trabalho certo, cada integrante aprende a reconhecer sua voz, ganhar
+              segurança e desenvolver independência vocal. Assim, a harmonia deixa de ser uma
+              tentativa e passa a fazer parte da identidade musical do grupo.
             </p>
           </div>
           <div>
-            <h2>Um caminho na ordem certa, aplicado ao ensaio real</h2>
+            <h2>Treinamento prático, aplicado à realidade do seu grupo</h2>
             <p>
-              O grupo aprende a encontrar cada voz dentro do arranjo, sustentá-la com os
-              outros cantando em volta e levar isso para a segunda-feira de ensaio.
+              O grupo aprende, passo a passo, a reconhecer as vozes, identificar sua própria
+              linha melódica, desenvolver segurança e cantar em harmonia sem depender o tempo
+              todo da melodia principal.
             </p>
             <p>
-              Sem teoria musical como pré-requisito, sem exercício de conservatório solto.
-              Feito para quem canta servindo.
+              Tudo isso por meio de exercícios práticos, atividades direcionadas e aplicação
+              nas músicas que fazem parte do repertório do grupo.
+            </p>
+            <p>
+              Sem exigir conhecimento prévio de teoria musical. O aprendizado acontece na
+              prática, respeitando o nível de cada integrante e as necessidades do grupo.
             </p>
           </div>
         </div>

@@ -21,42 +21,39 @@ export const depoimentos = [] as {
 }[];
 
 /**
- * As cinco bases do método.
- * TODO(cliente): o protótipo sugeria o acrônimo "N.A.I.P.E". Enquanto a Tinna
- * não valida o nome, a seção é apresentada sem acrônimo (pergunta 2).
+ * As cinco bases do método, com o texto enviado pela Tinna em novembro de 2026.
+ * Não têm nome de método nem acrônimo: aparecem numeradas.
  */
-export const pilares = [
-  {
-    titulo: 'Naipe',
-    descricao:
-      'Descobrir qual é a sua voz dentro do arranjo: soprano, contralto ou tenor. Tudo começa aqui.',
-    analogia: 'É saber qual instrumento você toca antes de tocar.',
-  },
-  {
-    titulo: 'Apoio',
-    descricao:
-      'Respiração, postura e fôlego para sustentar a nota até o fim da frase, sem tremer.',
-    analogia: 'É a fundação da casa: sem ela nada se sustenta.',
-  },
-  {
-    titulo: 'Intervalo',
-    descricao:
-      'Ouvido treinado para reconhecer as distâncias entre as vozes e não cair na melodia.',
-    analogia: 'É aprender a enxergar no escuro.',
-  },
-  {
-    titulo: 'Prática',
-    descricao:
-      'Aplicação em música real, com os arranjos que vocês já cantam no culto.',
-    analogia: 'É sair do simulador e dirigir na rua.',
-  },
-  {
-    titulo: 'Ensaio',
-    descricao:
-      'Conduzir o grupo: dividir vozes, corrigir sem constranger e montar o roteiro de segunda.',
-    analogia: 'É quando o grupo deixa de precisar do professor.',
-  },
-];
+export const metodo = {
+  introducao:
+    'Cada etapa tem sua importância. Juntas, essas cinco bases ajudam você a compreender melhor sua voz, desenvolver suas habilidades e encontrar seu lugar na harmonia.',
+  pilares: [
+    {
+      titulo: 'Percepção vocal',
+      descricao:
+        'Reconhecer a própria voz e identificar as diferentes vozes de uma música.',
+    },
+    {
+      titulo: 'Afinação',
+      descricao: 'Desenvolver a capacidade de reproduzir notas com precisão.',
+    },
+    {
+      titulo: 'Ritmo e tempo',
+      descricao:
+        'Aprender a cantar respeitando a marcação e o andamento da música.',
+    },
+    {
+      titulo: 'Harmonia vocal',
+      descricao:
+        'Compreender como as vozes se complementam e construir harmonias.',
+    },
+    {
+      titulo: 'Prática em grupo',
+      descricao:
+        'Aplicar o aprendizado nos ensaios, desenvolvendo unidade e segurança ao cantar em conjunto.',
+    },
+  ],
+};
 
 export const niveis = [
   {

@@ -79,9 +79,10 @@ em grupo. O trabalho termina quando o ministério consegue ensaiar sozinho.
 
 ### Decisões em aberto
 
-- **Nome do método.** As cinco bases (Naipe, Apoio, Intervalo, Prática, Ensaio)
-  estão definidas; o acrônimo "N.A.I.P.E" era sugestão do protótipo e **não foi
-  validado**. Enquanto isso, as bases aparecem numeradas, sem marca.
+- **Nome do método.** As cinco bases foram redefinidas pela Tinna em novembro
+  de 2026 (Percepção vocal, Afinação, Ritmo e tempo, Harmonia vocal, Prática em
+  grupo), o que aposenta o acrônimo "N.A.I.P.E" do protótipo. O método segue
+  sem nome; as bases aparecem numeradas, sem marca.
 - Número de WhatsApp real e domínio definitivo.
 - Duração e capacidade de cada formato de workshop.
 - Dados de identificação legal (CPF/CNPJ, e-mail) para termos e privacidade.
