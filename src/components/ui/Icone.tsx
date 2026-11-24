@@ -21,6 +21,8 @@ export type NomeDeIcone =
   | 'grupo'
   | 'nota'
   | 'presente'
+  | 'telefone'
+  | 'instagram'
   | 'tocar'
   | 'parar'
   | 'repetir'
@@ -109,6 +111,20 @@ const DESENHOS: Record<NomeDeIcone, Desenho> = {
       'M12 8C10.5 4.5 6.8 4 7.3 6.3 7.6 7.6 12 8 12 8Z',
       'M12 8c1.5-3.5 5.2-4 4.7-1.7C16.4 7.6 12 8 12 8Z',
     ],
+  },
+  // Fone de gancho, inclinado como quem está atendendo.
+  telefone: {
+    tracos: [
+      'M8.2 3.5H5.6a2 2 0 0 0-2 2.2 16.5 16.5 0 0 0 14.5 14.6 2 2 0 0 0 2.2-2v-2.6a1.5 1.5 0 0 0-1.1-1.5l-3-.9a1.5 1.5 0 0 0-1.6.5l-1.2 1.5a12 12 0 0 1-5.2-5.2l1.5-1.2a1.5 1.5 0 0 0 .5-1.6l-.9-3a1.5 1.5 0 0 0-1.5-1.1Z',
+    ],
+  },
+  // A câmera do Instagram em traço, no mesmo peso dos outros ícones.
+  instagram: {
+    tracos: [
+      'M7.5 3.5h9a4 4 0 0 1 4 4v9a4 4 0 0 1-4 4h-9a4 4 0 0 1-4-4v-9a4 4 0 0 1 4-4Z',
+      'M12 8.2a3.8 3.8 0 1 1 0 7.6 3.8 3.8 0 0 1 0-7.6Z',
+    ],
+    circulos: [{ cx: 17, cy: 7, r: 1.1 }],
   },
   tocar: { tracos: [], massas: ['M8.5 5.2 18.5 12l-10 6.8Z'] },
   parar: { tracos: [], massas: ['M7.5 7.5h9v9h-9Z'] },

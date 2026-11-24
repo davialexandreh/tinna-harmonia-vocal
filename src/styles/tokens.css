@@ -58,6 +58,8 @@
   --shadow-ambiente: 0 2px 10px rgba(0, 0, 0, 0.35);
   --shadow-resposta: 0 6px 20px rgba(0, 0, 0, 0.45);
   --shadow-flutuante: 0 24px 60px rgba(0, 0, 0, 0.6);
+  /* Para filter: drop-shadow(), que aceita um valor só e sem spread. */
+  --sombra-icone-flutuante: 0 6px 14px rgba(0, 0, 0, 0.5);
   /*
    * Curva de estado. Foi exponencial (0.16, 1, 0.3, 1) e entregava 65% do
    * percurso em 15% do tempo: tudo chegava de supetão. Esta cumpre 34% no
@@ -92,5 +94,7 @@
 
   /* z-index */
   --z-header: 100;
+  /* Botão fixo do WhatsApp: acima do conteúdo, abaixo do menu aberto. */
+  --z-flutuante: 150;
   --z-menu: 200;
 }

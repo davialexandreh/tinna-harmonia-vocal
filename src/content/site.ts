@@ -26,7 +26,8 @@ export const site = {
   },
 
   whatsapp: {
-    // PENDENTE: número real da Tinna. Formato: DDI + DDD + número, só dígitos.
+    // Número da Tinna, confirmado em novembro de 2026: aparece escrito no
+    // rodapé. Formato: DDI + DDD + número, só dígitos.
     numero: "5511947308383",
     mensagens: {
       workshop:

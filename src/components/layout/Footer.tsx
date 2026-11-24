@@ -1,8 +1,8 @@
 import Link from 'next/link';
 import { Container } from '@/components/ui/Container';
-import { MarcaNota } from '@/components/ui/Icone';
+import { Icone, MarcaNota } from '@/components/ui/Icone';
 import { site } from '@/content/site';
-import { whatsappUrl } from '@/lib/whatsapp';
+import { telefoneFormatado, whatsappUrl } from '@/lib/whatsapp';
 import styles from './Footer.module.css';
 
 export function Footer() {
@@ -38,17 +38,31 @@ export function Footer() {
 
           <div className={styles.coluna}>
             <h2>Fale comigo</h2>
+            {/*
+              O número abre o WhatsApp. O rótulo acessível diz isso, porque
+              quem não vê o ícone ouviria só um número solto.
+            */}
             <a
               href={whatsappUrl(site.whatsapp.mensagens.geral)}
               target="_blank"
               rel="noopener noreferrer"
               data-evento="whatsapp"
               data-origem="footer"
+              aria-label={`WhatsApp ${telefoneFormatado()}`}
+              className={styles.contato}
             >
-              WhatsApp
+              <Icone nome="telefone" tamanho={18} />
+              <span>{telefoneFormatado()}</span>
             </a>
-            <a href={site.instagram.url} target="_blank" rel="noopener noreferrer">
-              {site.instagram.usuario}
+            <a
+              href={site.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Instagram ${site.instagram.usuario}`}
+              className={styles.contato}
+            >
+              <Icone nome="instagram" tamanho={18} />
+              <span>{site.instagram.usuario}</span>
             </a>
           </div>
         </div>

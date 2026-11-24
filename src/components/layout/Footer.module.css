@@ -3,13 +3,17 @@
   background: var(--ink);
   border-top: 1px solid var(--border-subtle);
   color: var(--text-secondary);
-  padding: var(--space-16) 0 var(--space-10);
+  /* Embaixo, folga para o botão fixo do WhatsApp não cobrir os links legais
+     quando a página chega ao fim. */
+  padding: var(--space-16) 0 var(--space-24);
   margin-top: auto;
 }
 
 .cols {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  /* "Fale comigo" ocupa o que o @ do Instagram pede, com o ícone na frente:
+     numa fração igual às outras ele quebrava no meio do nome. */
+  grid-template-columns: 2fr 1fr 1fr auto;
   gap: var(--space-10);
 }
 
@@ -73,6 +77,22 @@
   color: #fff;
 }
 
+/* Contato com ícone na frente: o ícone não encolhe quando o texto quebra. */
+.coluna a.contato {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* O @ longo só quebra se o texto puder encolher dentro do flex. */
+.contato span {
+  min-width: 0;
+}
+
+.contato svg {
+  flex: none;
+}
+
 .base {
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   margin-top: var(--space-12);
@@ -89,7 +109,9 @@
   color: var(--text-tertiary);
 }
 
-@media (max-width: 800px) {
+/* Com a coluna de contato no tamanho do conteúdo, quatro colunas só cabem
+   sem quebrar "Institucional" no meio a partir daqui. */
+@media (max-width: 960px) {
   .cols {
     grid-template-columns: 1fr 1fr;
     gap: var(--space-8);

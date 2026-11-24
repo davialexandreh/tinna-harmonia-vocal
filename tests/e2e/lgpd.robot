@@ -22,6 +22,16 @@ Recusar Também Encerra O Aviso
     Click    button:has-text("Recusar")
     Get Element Count    [aria-label="Aviso de cookies"]    ==    0
 
+Botão Flutuante Do WhatsApp Espera O Banner
+    [Documentation]    Os dois ficam no pé da tela: enquanto o banner pede
+    ...    resposta, o botão some; respondido, ele volta, apontando para o wa.me.
+    Abrir Site No Celular
+    Get Element Count    [data-origem="flutuante"]    ==    0
+    Click    button:has-text("Recusar")
+    Get Element States    [data-origem="flutuante"]    contains    visible
+    ${href} =    Get Attribute    [data-origem="flutuante"]    href
+    Should Start With    ${href}    https://wa.me/
+
 Sem Aceite Nenhum Script De Terceiro É Carregado
     Abrir Site No Celular
     ${google} =    Get Element Count    script[src*="googletagmanager"]
