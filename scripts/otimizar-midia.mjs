@@ -7,11 +7,16 @@
  *
  *   node scripts/otimizar-midia.mjs
  *
- * Imagens saem por aqui mesmo (sharp). O vídeo precisa do ffmpeg instalado
- * (`brew install ffmpeg`); sem ele, o script avisa e pula essa parte.
+ * Imagens saem por aqui mesmo (sharp). O vídeo precisa do ffmpeg com zscale
+ * (`brew install ffmpeg` no Mac, `winget install Gyan.FFmpeg` no Windows);
+ * sem ele, o script avisa e pula essa parte.
+ *
+ * Os originais de vídeo (.mov do iPhone, centenas de MB) não vão para o git:
+ * o GitHub recusa arquivo acima de 100 MB. Ficam em `assets/` só na máquina
+ * de quem roda o script.
  */
 import { execFile } from 'node:child_process';
-import { mkdir, stat } from 'node:fs/promises';
+import { mkdir, rm, stat } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { promisify } from 'node:util';
@@ -67,52 +72,103 @@ async function temFfmpeg() {
   }
 }
 
-async function gerarVideo() {
-  const origem = join(entrada, 'hero-banner.mp4');
-  const original = await tamanho(origem);
+/**
+ * Vídeos do hero, um por formato de tela.
+ *
+ * Os originais vêm do iPhone: 4K, 60 quadros, HEVC em HDR (HLG). Saem em
+ * H.264 SDR de 30 quadros, sem áudio, com faststart. Sem a conversão de HDR
+ * para SDR as cores saem lavadas na maioria dos navegadores.
+ *
+ * `inicio` e `duracao` escolhem o trecho do original:
+ * - desktop: a Tinna anda muito pelo palco no começo; a partir dos 20s ela
+ *   fica parada à direita do quadro, que é o lado onde o véu do hero é mais
+ *   claro (o texto fica à esquerda). Vale para tablet também.
+ * - celular: o vídeo vertical já é centrado nela; dos 16s aos 26s a câmera
+ *   está estável e sem o reflexo de luz que aparece por volta dos 10s.
+ *
+ * O loop é emendado com fusão: o último segundo do trecho se funde com o
+ * primeiro, então a volta ao começo não dá salto. O vídeo final fica com
+ * `duracao - EMENDA` segundos.
+ */
+const VIDEOS_DO_HERO = [
+  { origem: 'hero-desktop.mov', nome: 'hero-desktop', inicio: 20, duracao: 8.4, largura: 1280 },
+  { origem: 'hero-mobile.mov', nome: 'hero-mobile', inicio: 16, duracao: 10, largura: 720 },
+];
+
+/**
+ * Compressão. O vídeo fica sob um véu escuro de 55% a 95%, então detalhe fino
+ * não aparece: 33 deixa cada arquivo perto de 1 MB sem artefato visível.
+ */
+const CRF = 33;
+
+/** Segundos de fusão no ponto em que o loop recomeça. */
+const EMENDA = 1;
+
+/** HLG (HDR do iPhone) para SDR bt709. Precisa do ffmpeg com zscale. */
+const HDR_PARA_SDR = [
+  'zscale=t=linear:npl=100',
+  'format=gbrpf32le',
+  'zscale=p=bt709',
+  'tonemap=tonemap=hable:desat=0',
+  'zscale=t=bt709:m=bt709:r=tv',
+  'format=yuv420p',
+].join(',');
+
+async function gerarVideoDoHero({ origem, nome, inicio, duracao, largura }) {
+  const caminhoOrigem = join(entrada, origem);
+  const original = await tamanho(caminhoOrigem);
   if (!original) {
-    console.log('· vídeo: assets/hero-banner.mp4 não encontrado, pulando');
+    console.log(`· vídeo: assets/${origem} não encontrado, pulando`);
     return;
   }
 
-  if (!(await temFfmpeg())) {
-    console.log('· vídeo: ffmpeg não encontrado (brew install ffmpeg). Pulando.');
-    return;
-  }
+  const filtro = [
+    `[0:v]fps=30,scale=${largura}:-2:flags=lanczos,${HDR_PARA_SDR},split[a][b]`,
+    `[a]trim=start=${EMENDA},setpts=PTS-STARTPTS[corpo]`,
+    `[b]trim=end=${EMENDA},setpts=PTS-STARTPTS[cabeca]`,
+    `[corpo][cabeca]xfade=transition=fade:duration=${EMENDA}:offset=${duracao - 2 * EMENDA},format=yuv420p[v]`,
+  ].join(';');
 
-  // 720p, sem faixa de áudio, faststart para começar a tocar antes de baixar tudo.
-  const mp4 = join(saida, 'hero.mp4');
+  const mp4 = join(saida, `${nome}.mp4`);
   await executar('ffmpeg', [
-    '-y', '-i', origem,
+    '-y', '-ss', String(inicio), '-t', String(duracao), '-i', caminhoOrigem,
+    '-filter_complex', filtro, '-map', '[v]',
     '-an',
-    '-vf', 'scale=1280:-2',
-    '-c:v', 'libx264', '-crf', '30', '-preset', 'slow',
+    '-c:v', 'libx264', '-crf', String(CRF), '-preset', 'slow',
     '-profile:v', 'high', '-pix_fmt', 'yuv420p',
+    '-color_primaries', 'bt709', '-color_trc', 'bt709', '-colorspace', 'bt709',
     '-movflags', '+faststart',
     mp4,
-  ]);
-  console.log(`· vídeo mp4: ${kb(await tamanho(mp4))}  (original: ${kb(original)})`);
+  ], { maxBuffer: 64 * 1024 * 1024 });
+  console.log(`· vídeo ${nome}: ${kb(await tamanho(mp4))}  (original: ${kb(original)})`);
 
-  // Sem WebM de propósito: neste material o VP9 ficou MAIOR que o H.264
-  // (1490 KB contra 1319 KB). Se um vídeo novo se comportar diferente, vale
-  // testar de novo, mas não adianta servir dois arquivos se o segundo não
-  // economiza nada.
+  // Sem WebM de propósito: no material anterior o VP9 ficou MAIOR que o H.264.
+  // Se um vídeo novo se comportar diferente, vale testar de novo.
 
-  // Poster: é o que aparece no celular, com movimento reduzido, e antes do
-  // vídeo carregar. Precisa ser leve.
-  const quadro = join(saida, 'hero-quadro.png');
-  await executar('ffmpeg', ['-y', '-ss', '1.5', '-i', origem, '-frames:v', '1', quadro]);
+  // Pôster: o primeiro quadro do próprio vídeo final, para a troca do pôster
+  // pelo vídeo não dar pulo. É o que aparece com movimento reduzido, em
+  // conexão lenta e antes do vídeo carregar. Precisa ser leve.
+  const quadro = join(saida, `${nome}-quadro.png`);
+  await executar('ffmpeg', ['-y', '-i', mp4, '-frames:v', '1', quadro]);
 
-  // Só jpeg: o pôster entra no atributo poster do <video> e no <img> de
-  // reserva, e os dois pedem um formato só. Um webp a mais era peso parado.
-  const poster = join(saida, 'hero-poster.jpg');
+  const poster = join(saida, `${nome}-poster.jpg`);
   await sharp(quadro)
-    .resize({ width: 1280 })
-    .jpeg({ quality: 70, progressive: true, mozjpeg: true })
+    .jpeg({ quality: 62, progressive: true, mozjpeg: true })
     .toFile(poster);
-  console.log(`· poster: ${kb(await tamanho(poster))}`);
+  console.log(`· pôster ${nome}: ${kb(await tamanho(poster))}`);
 
-  await executar('rm', ['-f', quadro]);
+  await rm(quadro, { force: true });
+}
+
+async function gerarVideo() {
+  if (!(await temFfmpeg())) {
+    console.log('· vídeo: ffmpeg não encontrado (brew install ffmpeg / winget install Gyan.FFmpeg). Pulando.');
+    return;
+  }
+
+  for (const video of VIDEOS_DO_HERO) {
+    await gerarVideoDoHero(video);
+  }
 }
 
 await mkdir(saida, { recursive: true });

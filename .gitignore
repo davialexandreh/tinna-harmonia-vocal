@@ -8,3 +8,7 @@ next-env.d.ts
 .venv-e2e/
 tests/e2e/relatorios/
 .lighthouseci/
+
+# Originais de vídeo do iPhone: centenas de MB, acima do limite de 100 MB do
+# GitHub. Ficam só na máquina de quem roda `npm run midia`.
+assets/*.mov

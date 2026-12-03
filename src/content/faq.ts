@@ -29,7 +29,7 @@ export const faq = [
   {
     pergunta: 'As aulas são individuais ou em grupo?',
     resposta:
-      'O foco é o grupo: o ministério inteiro aprendendo junto, porque harmonia só existe entre vozes. É isso que faz o aprendizado se sustentar depois que eu saio.',
+      'Os dois. O treinamento presencial em grupo é para o ministério aprender junto, porque harmonia acontece entre vozes. Para quem quer desenvolver a própria voz, há o treinamento individual online e a aula individual avulsa online, para trabalhar dificuldades específicas.',
   },
   {
     pergunta: 'Nosso ministério é pequeno. Funciona mesmo assim?',
@@ -49,7 +49,7 @@ export const faq = [
   {
     pergunta: 'Vocês atendem igrejas de outras cidades?',
     resposta:
-      'Fale comigo no WhatsApp com a cidade e as datas que vocês têm em mente, que eu confirmo disponibilidade e como funciona o deslocamento.',
+      'Fale comigo no WhatsApp com a cidade e as datas que vocês têm em mente, que eu confirmo disponibilidade e como funciona o deslocamento. O treinamento individual e a aula avulsa são online e acontecem de onde você estiver.',
   },
   {
     pergunta: 'Quanto custa?',
@@ -62,8 +62,8 @@ export const faq = [
       'Pelo WhatsApp. A conversa começa com três informações: nome da igreja, quantas pessoas cantam e qual o período que vocês preferem.',
   },
   {
-    pergunta: 'Existe curso online?',
+    pergunta: 'Existe curso online gravado?',
     resposta:
-      'Está sendo preparado. Hoje o trabalho é presencial, com o grupo. Quando o curso abrir, eu aviso primeiro por aqui e pelo Instagram.',
+      'Está sendo preparado. Hoje, no online, eu ofereço o treinamento individual e a aula individual avulsa, com acompanhamento meu. Quando o curso abrir, eu aviso primeiro por aqui e pelo Instagram.',
   },
 ];

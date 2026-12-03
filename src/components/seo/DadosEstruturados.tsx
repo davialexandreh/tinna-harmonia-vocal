@@ -39,11 +39,11 @@ export function PessoaESericoLd() {
         dados={{
           '@context': 'https://schema.org',
           '@type': 'Service',
-          serviceType: 'Workshop de harmonia vocal para ministérios de louvor',
+          serviceType: 'Treinamento de harmonia vocal para ministérios de louvor',
           provider: { '@type': 'Person', name: site.nome, url: site.url },
           areaServed: { '@type': 'Country', name: 'Brasil' },
           description:
-            'Workshops e imersões presenciais de harmonia vocal dentro de igrejas, para ministérios que querem cantar em três vozes.',
+            'Treinamento presencial em grupo, workshops e acompanhamento de ensaios para ministérios de louvor, além de treinamento individual e aula avulsa online.',
         }}
       />
     </>

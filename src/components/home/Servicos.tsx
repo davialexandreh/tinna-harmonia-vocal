@@ -6,15 +6,15 @@ import { Grid } from '@/components/ui/Grid';
 import { SecHead } from '@/components/ui/SecHead';
 import { Secao } from '@/components/ui/Secao';
 import { site } from '@/content/site';
-import { servicos } from '@/content/servicos';
+import { servicos, solucoes } from '@/content/servicos';
 import styles from './home.module.css';
 
 /**
- * Os cinco serviços da Tinna, do individual online ao Kit Voz. Título e
- * descrição vêm do material de divulgação dela. O detalhe do presencial em
- * grupo continua na página /workshops/.
+ * As seis modalidades de trabalho da Tinna, com o texto dela. Fica logo
+ * depois do método e é o destino do botão "Descubra como posso ajudar" do
+ * hero (#servicos). O detalhe do presencial em grupo continua em /workshops/.
  */
-export function WorkshopsChamada() {
+export function Servicos() {
   return (
     <Secao id="servicos">
       <Container>
@@ -22,23 +22,25 @@ export function WorkshopsChamada() {
           centro
           titulo={
             <>
-              Mais vozes <em>com propósito</em>
+              {solucoes.titulo} <em>{solucoes.tituloDestaque}</em>
             </>
           }
-          descricao="Desenvolva sua voz, descubra seu potencial e cante com mais segurança e liberdade."
+          descricao={solucoes.introducao}
         />
-        <Grid className={styles.gradeServicos}>
+        <p className={styles.chamadaDaLista}>{solucoes.chamadaDaLista}</p>
+        <Grid>
           {servicos.map((servico) => (
             <Card key={servico.titulo}>
               <CardIcone nome={servico.icone} />
               <h3>{servico.titulo}</h3>
-              {servico.modalidade && (
-                <span className={styles.modalidade}>{servico.modalidade}</span>
-              )}
               <p>{servico.descricao}</p>
             </Card>
           ))}
         </Grid>
+        <div className={styles.fecho}>
+          <h3>{solucoes.fecho.titulo}</h3>
+          <p>{solucoes.fecho.texto}</p>
+        </div>
         <div className={styles.acaoCentral}>
           <WhatsAppCTA
             mensagem={site.whatsapp.mensagens.geral}

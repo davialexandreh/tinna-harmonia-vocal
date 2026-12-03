@@ -116,7 +116,12 @@
     visibility 0.3s;
 }
 
-.painel a {
+/*
+ * Só os links da navegação: o botão de WhatsApp do painel também é um <a>, e
+ * uma regra em `.painel a` tirava o padding lateral dele, o centro do texto e
+ * dava a borda dos itens do menu.
+ */
+.painel nav a {
   /* Sem display block, o <a> flui inline e os itens saem em uma linha só. */
   display: block;
   text-decoration: none;

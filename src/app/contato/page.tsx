@@ -12,7 +12,7 @@ import styles from './page.module.css';
 export const metadata: Metadata = {
   title: 'Contato',
   description:
-    'Fale com a Tinna Silva sobre workshops de harmonia vocal, imersões e acompanhamento do seu ministério de louvor.',
+    'Fale com a Tinna Silva sobre treinamentos em grupo, workshops, acompanhamento de ensaios e aulas individuais online de harmonia vocal.',
   alternates: { canonical: '/contato/' },
 };
 
@@ -51,8 +51,8 @@ export default function Contato() {
             <CardIcone nome="fone" />
             <h2>Outras dúvidas</h2>
             <p>
-              Dúvida sobre voz, ensaio, as ferramentas do site ou o curso online que está
-              em preparo.
+              Dúvida sobre voz, ensaio, o treinamento individual online, as ferramentas do
+              site ou o curso gravado que está em preparo.
             </p>
             <p>
               <WhatsAppCTA

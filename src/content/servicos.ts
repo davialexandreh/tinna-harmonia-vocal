@@ -1,50 +1,65 @@
 /**
- * Tudo o que a Tinna oferece, na ordem e com o texto do material de
- * divulgação que ela mandou (novembro de 2026). Aparece na seção de serviços
- * da Home.
+ * Modalidades de trabalho da Tinna, com o texto que ela enviou em dezembro de
+ * 2026. Aparecem na seção de serviços da Home, logo depois do método, no
+ * lugar dos antigos níveis (iniciante, intermediário, avançado).
  *
- * `modalidade` vazia quando o serviço não é aula (o Kit Voz é material).
+ * O nome de cada modalidade já diz se é online ou presencial; o Kit Voz é
+ * material, não aula.
  */
 import type { NomeDeIcone } from '@/components/ui/Icone';
+
+export const solucoes = {
+  titulo: 'Soluções em harmonia vocal',
+  tituloDestaque: 'para o seu ministério',
+  introducao:
+    'Cada ministério tem uma realidade, um ritmo e necessidades diferentes. Por isso, ofereço treinamentos e acompanhamentos que desenvolvem as vozes, fortalecem a harmonia e ajudam o grupo a cantar com mais segurança e unidade.',
+  chamadaDaLista: 'Conheça minhas modalidades de trabalho',
+  fecho: {
+    titulo: 'Vamos desenvolver a harmonia do seu ministério?',
+    texto:
+      'Cada grupo tem suas particularidades. Entre em contato para conversarmos sobre a necessidade do seu ministério e encontrarmos a melhor forma de trabalhar juntos.',
+  },
+};
 
 export const servicos: {
   icone: NomeDeIcone;
   titulo: string;
-  modalidade?: string;
   descricao: string;
 }[] = [
   {
-    icone: 'fone',
-    titulo: 'Treinamento individual de harmonia vocal',
-    modalidade: 'Online',
+    icone: 'grupo',
+    titulo: 'Treinamento presencial em grupo',
     descricao:
-      'Trabalhe sua voz, aprimore sua afinação e desenvolva harmonia vocal, no seu ritmo, de onde estiver.',
+      'Treinamento direcionado a ministérios de louvor, trabalhando percepção vocal, divisão de naipes, uníssono, construção de harmonias e prática em conjunto.',
   },
   {
-    icone: 'grupo',
-    titulo: 'Treinamento em grupo',
-    modalidade: 'Presencial',
+    icone: 'fone',
+    titulo: 'Treinamento individual online',
     descricao:
-      'Aprenda, evolua e faça parte de um grupo que caminha junto. Técnica, uníssono, harmonia e muito mais, com acompanhamento de perto.',
+      'Acompanhamento individual para desenvolver percepção musical, afinação, identificação vocal e construção de harmonias, respeitando as necessidades de cada participante.',
   },
   {
     icone: 'pessoa',
-    titulo: 'Aula individual avulsa',
-    modalidade: 'Online e presencial',
+    titulo: 'Aula individual avulsa online',
     descricao:
-      'Aulas focadas nas suas necessidades, com atenção total ao seu desenvolvimento.',
+      'Um encontro individual para trabalhar dificuldades específicas, esclarecer dúvidas e desenvolver habilidades vocais de acordo com a necessidade do aluno.',
   },
   {
     icone: 'nota',
-    titulo: 'Acompanhamento em ensaio',
-    modalidade: 'Presencial',
+    titulo: 'Acompanhamento de ensaios',
     descricao:
-      'Orientação prática no seu grupo ou ministério, ajudando a aplicar o que foi aprendido na sua realidade.',
+      'Acompanhamento presencial dos ensaios do ministério, auxiliando na organização vocal, divisão de vozes, construção de arranjos e direcionamento musical durante a prática.',
   },
   {
     icone: 'presente',
-    titulo: 'Kit Voz personalizado',
+    titulo: 'Kit Voz',
     descricao:
-      'Um kit completo, feito especialmente para você, com os materiais que vão te auxiliar no seu treino e no seu dia a dia.',
+      'Material de apoio para os estudos e treinamentos vocais, com exercícios e recursos que auxiliam na prática e no desenvolvimento vocal dos participantes.',
+  },
+  {
+    icone: 'microfone',
+    titulo: 'Workshop de Harmonia Vocal',
+    descricao:
+      'Encontros presenciais e dinâmicos voltados ao desenvolvimento vocal de ministérios de louvor, com atividades práticas de percepção musical, identificação de naipes, construção de harmonias, afinação e aplicação dos conhecimentos em grupo.',
   },
 ];

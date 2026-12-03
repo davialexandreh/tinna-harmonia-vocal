@@ -9,7 +9,7 @@ export const site = {
   nome: "Tinna Silva",
   tagline: "Harmonia vocal na prática",
   descricao:
-    "Aulas e workshops de harmonia vocal para ministérios de louvor. Método prático para o grupo cantar em três vozes, sem depender de teoria musical.",
+    "Treinamentos, aulas e workshops de harmonia vocal para ministérios de louvor, presenciais e online. Método prático para o grupo cantar em três vozes, sem depender de teoria musical.",
 
   /*
    * Endereço oficial do site, usado nos metadados, no preview de link e no

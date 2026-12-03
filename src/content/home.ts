@@ -55,45 +55,6 @@ export const metodo = {
   ],
 };
 
-export const niveis = [
-  {
-    nivel: 'nível 01',
-    titulo: 'iniciante',
-    itens: [
-      'Conhecendo a própria voz',
-      'Classificação de naipe',
-      'Respiração e apoio',
-      'Aquecimento antes do culto',
-      'Afinação: primeiros passos',
-      'Cantando com playback',
-    ],
-  },
-  {
-    nivel: 'nível 02',
-    titulo: 'intermediário',
-    itens: [
-      'Segunda voz na prática',
-      'Terças e sextas',
-      'Sustentando contra a melodia',
-      'Microfone e retorno',
-      'Dinâmica no grupo',
-      'Resistência vocal',
-    ],
-  },
-  {
-    nivel: 'nível 03',
-    titulo: 'avançado',
-    itens: [
-      'Arranjo de três vozes',
-      'Harmonias de passagem',
-      'Conduzindo o naipe',
-      'Ensaio por naipe',
-      'Repertório do culto',
-      'Autonomia do grupo',
-    ],
-  },
-];
-
 export const paraQuem = {
   sim: [
     'Seu ministério canta junto, mas tudo em uníssono, e vocês querem três vozes de verdade.',
@@ -101,11 +62,12 @@ export const paraQuem = {
     'Você canta back vocal e perde o fôlego antes do fim da frase.',
     'Você lidera o louvor e precisa de um roteiro de ensaio que funcione com gente ocupada.',
     'Você acha que não tem ouvido, e nunca teve alguém para te mostrar o caminho.',
+    'Você quer desenvolver a sua voz com acompanhamento individual, no online.',
   ],
   nao: [
     'Você procura formação erudita, canto lírico ou preparação para conservatório.',
     'Você quer resultado sem ensaiar entre um encontro e outro.',
-    'Você espera um curso online pronto para assistir hoje: o atendimento agora é presencial.',
+    'Você procura um curso gravado para assistir sozinho: aqui o trabalho é feito com acompanhamento, no presencial ou no online.',
     'Você quer aprender teoria musical pela teoria, não para cantar melhor no culto.',
   ],
 };

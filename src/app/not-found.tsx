@@ -29,7 +29,7 @@ export default function NaoEncontrada() {
         <nav className={styles.saidas} aria-label="Para onde ir">
           <Link href="/">
             <b>Início</b>
-            <span>O método, os níveis e as respostas às dúvidas mais comuns</span>
+            <span>O método, as modalidades de trabalho e as respostas às dúvidas mais comuns</span>
           </Link>
           <Link href="/ferramentas/">
             <b>Ferramentas gratuitas</b>

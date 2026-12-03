@@ -5,13 +5,12 @@ import { Faq } from '@/components/home/Faq';
 import { Ferramentas } from '@/components/home/Ferramentas';
 import { Hero } from '@/components/home/Hero';
 import { Metodo } from '@/components/home/Metodo';
-import { Niveis } from '@/components/home/Niveis';
+import { Servicos } from '@/components/home/Servicos';
 import { ParaQuem } from '@/components/home/ParaQuem';
 import { ProblemaSolucao } from '@/components/home/ProblemaSolucao';
 import { ProvaSocial } from '@/components/home/ProvaSocial';
 import { RevelaSecoes } from '@/components/home/RevelaSecoes';
 import { SobreResumo } from '@/components/home/SobreResumo';
-import { WorkshopsChamada } from '@/components/home/WorkshopsChamada';
 import { FaqLd, PessoaESericoLd } from '@/components/seo/DadosEstruturados';
 
 export const metadata: Metadata = {
@@ -22,11 +21,12 @@ export default function Home() {
   return (
     <>
       {/*
-        O pôster do hero é o maior elemento da primeira tela em qualquer
-        caminho: ele é o fundo quando não há vídeo e é o quadro inicial quando
-        há. Pré-carregar tira a espera da fila de descoberta.
+        Sem <link rel="preload"> para o pôster do hero: ele é um <picture> no
+        HTML, que o navegador acha sozinho e já pede com prioridade alta. O
+        preload só fazia falta quando o pôster era o atributo `poster` do
+        <video>, que o navegador não antecipa. Com `media`, o preload ainda
+        baixava o pôster da outra tela em alguns casos.
       */}
-      <link rel="preload" as="image" href="/midia/hero-poster.jpg" fetchPriority="high" />
       <RevelaSecoes />
       <PessoaESericoLd />
       <FaqLd />
@@ -34,12 +34,11 @@ export default function Home() {
       <ProvaSocial />
       <ProblemaSolucao />
       <Metodo />
-      <Niveis />
+      <Servicos />
       <SobreResumo />
       <Depoimentos />
       <ParaQuem />
       <Ferramentas />
-      <WorkshopsChamada />
       <Faq />
       <CtaFinal />
     </>

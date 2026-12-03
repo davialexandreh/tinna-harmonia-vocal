@@ -10,13 +10,31 @@ Vídeo De Fundo Não Atrapalha Quem Está Lendo
     Abrir Site No Desktop
     Sleep    1s
     ${video} =    Evaluate JavaScript    ${None}
-    ...    () => { const v = document.querySelector('video'); return JSON.stringify({ existe: !!v, mudo: v?.muted, semControles: !v?.controls, emLoop: v?.loop, naLinha: v?.playsInline, temPoster: !!v?.poster }); }
+    ...    () => { const v = document.querySelector('video'); return JSON.stringify({ existe: !!v, mudo: v?.muted, semControles: !v?.controls, emLoop: v?.loop, naLinha: v?.playsInline, posterAntes: !!document.querySelector('main section picture img') && !!(v.compareDocumentPosition(document.querySelector('main section picture img')) & Node.DOCUMENT_POSITION_PRECEDING) }); }
     Should Contain    ${video}    "existe":true
     Should Contain    ${video}    "mudo":true
     Should Contain    ${video}    "semControles":true
     Should Contain    ${video}    "emLoop":true
     Should Contain    ${video}    "naLinha":true
-    Should Contain    ${video}    "temPoster":true
+    Should Contain    ${video}    "posterAntes":true
+
+Cada Tela Recebe O Seu Vídeo E O Seu Pôster
+    [Documentation]    Vídeo vertical no celular, horizontal do tablet em diante.
+    ...    O pôster vem do <picture> e o vídeo do script, pela mesma regra.
+    Abrir Site No Celular
+    ${celular} =    Evaluate JavaScript    ${None}
+    ...    () => new Promise(ok => setTimeout(() => { const v = document.querySelector('video'); const i = document.querySelector('main section picture img'); ok(JSON.stringify({ video: v.getAttribute('src'), poster: i.currentSrc.split('/').pop() })); }, 1000))
+    Should Contain    ${celular}    hero-mobile.mp4
+    Should Contain    ${celular}    hero-mobile-poster.jpg
+    Close Browser    ALL
+
+    New Browser    chromium    headless=${True}
+    New Context    viewport={'width': 768, 'height': 1024}
+    New Page    ${BASE_URL}
+    ${tablet} =    Evaluate JavaScript    ${None}
+    ...    () => new Promise(ok => setTimeout(() => { const v = document.querySelector('video'); const i = document.querySelector('main section picture img'); ok(JSON.stringify({ video: v.getAttribute('src'), poster: i.currentSrc.split('/').pop() })); }, 1000))
+    Should Contain    ${tablet}    hero-desktop.mp4
+    Should Contain    ${tablet}    hero-desktop-poster.jpg
 
 Retrato Da Tinna Fica No Bloco De Quem Ensina, Não No Hero
     [Documentation]    A foto é da seção "quem ensina" e carrega em lazy: no
@@ -37,17 +55,18 @@ Retrato Da Tinna Fica No Bloco De Quem Ensina, Não No Hero
 Com Movimento Reduzido O Vídeo Não Toca
     [Documentation]    O elemento existe sempre, para o pôster aparecer no
     ...    primeiro quadro. O que movimento reduzido garante é que ele fique
-    ...    parado, mostrando o pôster.
+    ...    parado e sem arquivo: nenhum byte de vídeo é baixado.
     New Browser    chromium    headless=${True}
     New Context    viewport={'width': 1280, 'height': 800}    reducedMotion=reduce
     New Page    ${BASE_URL}
     Sleep    1.5s
     ${estado} =    Evaluate JavaScript    ${None}
-    ...    () => { const v = document.querySelector('video'); return JSON.stringify({ existe: !!v, parado: v.paused, semAutoplay: !v.hasAttribute('autoplay'), poster: v.poster.split('/').pop() }); }
+    ...    () => { const v = document.querySelector('video'); return JSON.stringify({ existe: !!v, parado: v.paused, semAutoplay: !v.hasAttribute('autoplay'), semArquivo: !v.getAttribute('src'), poster: document.querySelector('main section picture img').currentSrc.split('/').pop() }); }
     Should Contain    ${estado}    "existe":true
     Should Contain    ${estado}    "parado":true
     Should Contain    ${estado}    "semAutoplay":true
-    Should Contain    ${estado}    hero-poster.jpg
+    Should Contain    ${estado}    "semArquivo":true
+    Should Contain    ${estado}    hero-desktop-poster.jpg
 
 Sem JavaScript O Pôster Aparece Do Mesmo Jeito
     [Documentation]    Sem script não há quem mande tocar, e é o pôster que
@@ -55,8 +74,8 @@ Sem JavaScript O Pôster Aparece Do Mesmo Jeito
     New Browser    chromium    headless=${True}
     New Context    viewport={'width': 1280, 'height': 800}    javaScriptEnabled=${False}
     New Page    ${BASE_URL}
-    ${poster} =    Get Attribute    video    poster
-    Should Contain    ${poster}    hero-poster.jpg
+    ${poster} =    Get Attribute    main section picture img    src
+    Should Contain    ${poster}    hero-desktop-poster.jpg
     # Sem JavaScript não dá para avaliar script na página: a ausência do
     # atributo se verifica pelo próprio seletor.
     Get Element Count    video[autoplay]    ==    0

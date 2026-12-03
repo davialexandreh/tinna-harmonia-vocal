@@ -8,9 +8,9 @@
 
 export const bio = [
   'Sou Tinna Silva: back vocal, compositora e professora de harmonia vocal. Há mais de dez anos eu ensino grupos a cantar juntos de verdade: não em uníssono, mas em harmonia.',
-  'Meu trabalho acontece dentro das igrejas, com ministérios de louvor. Chego em grupos que ensaiam há anos, cantam com vontade e ainda assim sentem que falta alguma coisa. Quase sempre falta a mesma coisa: ninguém nunca mostrou o caminho, na ordem certa.',
+  'Meu trabalho acontece principalmente dentro das igrejas, com ministérios de louvor, e também no online, com quem quer desenvolver a própria voz. Chego em grupos que ensaiam há anos, cantam com vontade e ainda assim sentem que falta alguma coisa. Quase sempre falta a mesma coisa: ninguém nunca mostrou o caminho, na ordem certa.',
   'Eu não acredito em dom como pré-requisito. Acredito em método, repetição e paciência com a voz de cada um. Já vi gente que se achava desafinada sustentar a segunda voz em poucas semanas, não por talento novo, mas por treino certo.',
-  'No Instagram eu compartilho o que uso no dia a dia: testes de respiração, como achar a voz do soprano, microfone, retorno, ensaio. Aqui no site você encontra o trabalho presencial e as ferramentas gratuitas de treino.',
+  'No Instagram eu compartilho o que uso no dia a dia: testes de respiração, como achar a voz do soprano, microfone, retorno, ensaio. Aqui no site você encontra as minhas modalidades de trabalho, presenciais e online, e as ferramentas gratuitas de treino.',
 ];
 
 export const principios = [
@@ -20,9 +20,9 @@ export const principios = [
       'É coordenação entre ouvido e voz. Coordenação se treina, em qualquer idade e com qualquer voz.',
   },
   {
-    titulo: 'O grupo aprende junto',
+    titulo: 'Cada voz e o grupo',
     descricao:
-      'Aula individual não resolve harmonia. As vozes precisam se ouvir para aprender a se sustentar.',
+      'O trabalho individual fortalece cada voz. O trabalho em grupo ensina as vozes a se ouvirem e a se sustentarem juntas.',
   },
   {
     titulo: 'Sem teoria como pedágio',

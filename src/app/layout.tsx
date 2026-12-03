@@ -37,7 +37,7 @@ export const metadata: Metadata = {
      */
     images: [
       {
-        url: "/midia/hero-poster.jpg",
+        url: "/midia/hero-desktop-poster.jpg",
         width: 1280,
         height: 720,
         alt: "Tinna Silva, harmonia vocal na prática",

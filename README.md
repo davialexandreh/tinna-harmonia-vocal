@@ -27,8 +27,20 @@ npm run midia   # gera public/midia/ a partir de assets/
 ```
 
 Imagens saem pelo sharp (webp em três larguras + jpeg de segurança). O vídeo
-precisa do ffmpeg (`brew install ffmpeg`): vira 720p sem áudio, com pôster.
-Rode sempre que a Tinna mandar material novo.
+precisa do ffmpeg com zscale (`brew install ffmpeg` no Mac,
+`winget install Gyan.FFmpeg` no Windows). Rode sempre que a Tinna mandar
+material novo.
+
+O hero tem dois vídeos, gravados no iPhone em 4K HDR:
+
+| Original em `assets/` | Sai como | Usado em |
+| --- | --- | --- |
+| `hero-desktop.mov` (trecho 20s–28,4s) | `hero-desktop.mp4` 1280×720 + pôster | tablet e desktop (acima de 600px) |
+| `hero-mobile.mov` (trecho 16s–26s) | `hero-mobile.mp4` 720×1280 + pôster | celular (até 600px) |
+
+O trecho, a largura e a compressão de cada um ficam em `VIDEOS_DO_HERO`, no
+script. Os `.mov` não vão para o git (passam de 100 MB, o limite do GitHub):
+quem for regerar os vídeos precisa dos originais na própria máquina.
 
 ## Testes
 
