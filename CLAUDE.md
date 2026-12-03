@@ -15,7 +15,7 @@ código de produção).
 | Hospedagem | GitHub Pages, publicado pelo job `publicar` do CI a cada push na `main` |
 | Captação | Só `wa.me`. Sem formulário, sem e-mail marketing |
 | Áudio | Web Audio API puro, sem Tone.js |
-| Testes | Vitest na lógica de áudio, Robot Framework + Playwright nos fluxos |
+| Testes | Vitest na lógica de áudio e na montagem de links. Sem testes de ponta a ponta enquanto o site for só conteúdo estático |
 | Tema | Só escuro. Sem alternância, sem `prefers-color-scheme` |
 
 ## Convenções
@@ -38,7 +38,6 @@ npm run preview    # serve out/ localmente
 npm run lint
 npm run typecheck
 npm test           # Vitest (lógica pura)
-npm run test:e2e   # Robot Framework (precisa do site servido em :4321)
 ```
 
 ## Onde mexer

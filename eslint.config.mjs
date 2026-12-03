@@ -8,10 +8,8 @@ const config = [
       '.next/**',
       'out/**',
       'node_modules/**',
-      // artefatos gerados: relatórios do Robot Framework e do Lighthouse
-      'tests/e2e/relatorios/**',
+      // artefatos gerados: relatório do Lighthouse
       '.lighthouseci/**',
-      '.venv-e2e/**',
     ],
   },
   ...coreWebVitals,

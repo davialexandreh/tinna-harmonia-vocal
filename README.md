@@ -50,17 +50,9 @@ npm run lint
 npm run typecheck
 ```
 
-End-to-end com Robot Framework + Playwright (precisa de Python):
-
-```bash
-python3 -m venv .venv-e2e
-.venv-e2e/bin/pip install -r tests/e2e/requirements.txt
-.venv-e2e/bin/rfbrowser init
-
-npm run build:teste   # com IDs falsos: sem eles o banner de cookies não existe
-python3 -m http.server 4321 --directory out &
-.venv-e2e/bin/robot --outputdir tests/e2e/relatorios tests/e2e
-```
+Sem testes de ponta a ponta enquanto o site for só conteúdo estático (a suíte
+de Robot Framework foi removida em dezembro de 2026; está no histórico do git
+se um dia voltar a fazer sentido).
 
 Orçamento de performance (Lighthouse CI, exige Chrome):
 
@@ -71,8 +63,9 @@ npm run build && npx @lhci/cli autorun
 ## Deploy (GitHub Pages)
 
 Todo push na `main` publica sozinho: o job `publicar` do CI
-(`.github/workflows/ci.yml`) roda depois de lint, tipos, testes, build e
-Robot Framework. Se algum falhar, nada vai ao ar.
+(`.github/workflows/ci.yml`) roda depois de lint, tipos, testes e build. Se
+algum falhar, nada vai ao ar. O Lighthouse roda em paralelo e avisa, mas não
+segura a publicação.
 
 - Domínio: `tinnasilvaharmoniavocal.com.br`, configurado em
   **Settings → Pages → Custom domain** (não existe arquivo `CNAME` no repo).

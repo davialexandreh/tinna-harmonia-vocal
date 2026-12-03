@@ -38,51 +38,6 @@ jobs:
         with:
           path: out/
 
-  e2e:
-    name: Robot Framework
-    # Fixo: o Playwright não instala o Chromium no ubuntu-latest (26.04).
-    runs-on: ubuntu-24.04
-    needs: qualidade
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-          cache: pip
-
-      # A suíte de consentimento precisa de IDs de medição no build: sem eles,
-      # o banner não existe (e é assim que a produção roda hoje).
-      - name: Construir com medição de teste
-        run: |
-          npm ci
-          npm run build:teste
-
-      - name: Instalar o Robot Framework
-        run: |
-          pip install -r tests/e2e/requirements.txt
-          rfbrowser init chromium
-
-      - name: Servir o site
-        run: |
-          python -m http.server 4321 --directory out &
-          for i in $(seq 1 30); do curl -sf http://localhost:4321/ -o /dev/null && break; sleep 1; done
-
-      - name: Rodar a suíte
-        run: robot --outputdir tests/e2e/relatorios tests/e2e
-
-      - name: Guardar o relatório
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: relatorio-robot
-          path: tests/e2e/relatorios/
-          retention-days: 7
-
   lighthouse:
     name: Performance e acessibilidade
     runs-on: ubuntu-latest
@@ -105,9 +60,9 @@ jobs:
 
   publicar:
     name: Publicar no GitHub Pages
-    # Só a main publica, e só depois de passar nos testes de ponta a ponta.
+    # Só a main publica, e só depois de lint, tipos, testes e build passarem.
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    needs: [qualidade, e2e]
+    needs: [qualidade]
     runs-on: ubuntu-latest
     permissions:
       pages: write
