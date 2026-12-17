@@ -371,9 +371,7 @@
   margin-top: var(--space-3);
 }
 
-/* Autor sempre no pé do cartão, mesmo quando a grade estica o cartão. */
 .autor {
-  margin-top: auto;
   padding-top: var(--space-4);
   border-top: 1px solid var(--border-subtle);
 }
@@ -388,11 +386,15 @@
   color: var(--text-tertiary);
 }
 
-/* Duas colunas: o primeiro depoimento, o longo, ocupa a da esquerda inteira. */
-@media (min-width: 681px) {
-  .depoimentos > :first-child {
-    grid-row: span 2;
-  }
+/* Cada coluna empilha os próprios cartões, sem esticar nenhum. */
+.depoimentos {
+  align-items: start;
+}
+
+.depoimentosColuna {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
 }
 
 /* ---------- faq ---------- */

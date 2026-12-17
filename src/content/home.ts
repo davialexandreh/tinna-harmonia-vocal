@@ -21,8 +21,9 @@ export type Depoimento = {
 
 /**
  * Depoimentos enviados pela Tinna em dezembro de 2026. Texto como as alunas
- * escreveram; só a assinatura saiu do corpo e virou `nome`.
- * O primeiro é o destaque: ocupa a coluna inteira no desktop.
+ * escreveram; só a assinatura saiu do corpo e virou `nome`, e "Tina" virou
+ * "Tinna" no da Vanessa. No desktop o componente divide os cartões em duas
+ * colunas de altura parecida, então a ordem aqui não precisa compensar isso.
  */
 export const depoimentos: Depoimento[] = [
   {
@@ -35,6 +36,16 @@ export const depoimentos: Depoimento[] = [
       'Sei que ainda tenho muito a aprender e aperfeiçoar, mas hoje consigo perceber o quanto cada ensinamento faz diferença na minha evolução.',
       'Agradeço pela paciência, dedicação, incentivo e por transmitir seu conhecimento com tanto carinho. Obrigada por acreditar no meu potencial e me ajudar a desenvolver algo que é tão especial para mim: o louvor através da música.',
       'Que Deus abençoe sua vida, sua voz e o seu talento, e que você continue sendo instrumento de crescimento na vida de tantas pessoas. ❤️',
+    ],
+  },
+  {
+    nome: 'Vanessa',
+    papel: 'Aluna de harmonia vocal, contralto',
+    paragrafos: [
+      'As aulas com a Tinna foram um período de muito aprendizado e evolução para mim.',
+      'Aprendi a fazer a divisão de vozes, algo que antes eu não sabia. Com a ajuda dela, consegui identificar em qual divisão minha voz se encaixava, e descobri que era o contralto.',
+      'Ao longo das aulas, fui aprendendo a reconhecer, memorizar e acompanhar a minha voz, entendendo também os momentos certos de entrar e abrir o contralto. Além disso, desenvolvi conhecimentos sobre tempo, ritmo e afinação.',
+      'Foi uma experiência muito enriquecedora, na qual pude perceber minha evolução a cada aula. Sou grata por todo o conhecimento, pela dedicação e por ter aprendido algo que antes parecia tão distante para mim.',
     ],
   },
   {
