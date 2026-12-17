@@ -11,14 +11,51 @@ export const provaSocial = {
   ministerios: [] as string[],
 };
 
-/** PENDENTE (pergunta 3): depoimentos reais, texto ou vídeo. */
-export const depoimentos = [] as {
+export type Depoimento = {
   nome: string;
+  /** Quem é a pessoa, tirado do próprio depoimento. Nada além do que ela disse. */
   papel: string;
-  texto: string;
-  /** Caminho do vídeo vertical, quando houver. */
-  video?: string;
-}[];
+  /** Texto enviado pela pessoa, um item por parágrafo, sem a assinatura. */
+  paragrafos: string[];
+};
+
+/**
+ * Depoimentos enviados pela Tinna em dezembro de 2026. Texto como as alunas
+ * escreveram; só a assinatura saiu do corpo e virou `nome`.
+ * O primeiro é o destaque: ocupa a coluna inteira no desktop.
+ */
+export const depoimentos: Depoimento[] = [
+  {
+    nome: 'Érica',
+    papel: 'Aluna de harmonia vocal',
+    paragrafos: [
+      'Olá, meu nome é Érica e vou falar um pouco da minha experiência com as aulas de harmonia vocal.',
+      'Para Tinna, gostaria de expressar minha gratidão por todo o conhecimento que você tem compartilhado comigo durante as aulas de harmonização vocal.',
+      'Aprender sobre harmonia, desenvolver minha percepção musical e compreender melhor minha voz tem sido uma experiência muito especial. Cada aula representa uma oportunidade de crescimento não apenas musical, mas também pessoal.',
+      'Sei que ainda tenho muito a aprender e aperfeiçoar, mas hoje consigo perceber o quanto cada ensinamento faz diferença na minha evolução.',
+      'Agradeço pela paciência, dedicação, incentivo e por transmitir seu conhecimento com tanto carinho. Obrigada por acreditar no meu potencial e me ajudar a desenvolver algo que é tão especial para mim: o louvor através da música.',
+      'Que Deus abençoe sua vida, sua voz e o seu talento, e que você continue sendo instrumento de crescimento na vida de tantas pessoas. ❤️',
+    ],
+  },
+  {
+    nome: 'Kelly',
+    papel: 'Grupo de louvor, quatro meses de direção vocal',
+    paragrafos: [
+      'Conheço a Tinna há um tempinho. Fizemos uma aula de quatro meses, em um grupo de louvor pequeno, e a contratamos para nos dar uma direção vocal.',
+      'E ela é perfeita, maravilhosa para ensinar! Sabe entrar em qualquer tom que você precisar.',
+      'E, mesmo tendo sido um período curto, tivemos excelentes resultados.',
+    ],
+  },
+  {
+    nome: 'Michelle',
+    papel: 'Igreja Voltando pra Jesus',
+    paragrafos: [
+      'Meu nome é Michelle, sou da Igreja Voltando pra Jesus.',
+      'Quero dizer que essas aulas que a Tinna ofereceu pra gente têm me ajudado muito, por eu ser uma pessoa muito tímida e insegura.',
+      'Sou muito grata a ela! Foi uma experiência muito legal e, assim que tiver oportunidade, quero fechar mais aulas.',
+    ],
+  },
+];
 
 /**
  * As cinco bases do método, com o texto enviado pela Tinna em novembro de 2026.

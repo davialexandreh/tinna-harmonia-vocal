@@ -12,7 +12,7 @@ import { bio, principios } from '@/content/sobre';
 export const metadata: Metadata = {
   title: 'Sobre',
   description:
-    'Tinna Silva: back vocal, compositora e professora de harmonia vocal há mais de dez anos, com foco em ministérios de louvor.',
+    'Tinna Silva: mais de 20 anos de música e harmonia vocal, com ministérios de louvor, grupos vocais, gravações em estúdio e trabalho como back vocal.',
   alternates: { canonical: '/sobre/' },
 };
 
@@ -25,7 +25,7 @@ export default function Sobre() {
             nivel="h1"
             titulo={
               <>
-                Harmonia vocal <em>é o meu trabalho há mais de dez anos</em>
+                Sobre mim: <em>mais de 20 anos de música</em>
               </>
             }
           />

@@ -1,23 +1,22 @@
 /**
  * Conteúdo da página Sobre.
  *
- * Só fatos informados no briefing: back vocal, compositora, professora,
- * mais de dez anos ensinando, foco em ministérios de louvor.
- * Nada de número inventado (perguntas 3 e 4 seguem abertas).
+ * `bio` é o texto "Sobre mim" enviado pela Tinna em dezembro de 2026, sem
+ * alteração. A Home usa os dois primeiros parágrafos (SobreResumo).
  */
 
 export const bio = [
-  'Sou Tinna Silva: back vocal, compositora e professora de harmonia vocal. Há mais de dez anos eu ensino grupos a cantar juntos de verdade: não em uníssono, mas em harmonia.',
-  'Meu trabalho acontece principalmente dentro das igrejas, com ministérios de louvor, e também no online, com quem quer desenvolver a própria voz. Chego em grupos que ensaiam há anos, cantam com vontade e ainda assim sentem que falta alguma coisa. Quase sempre falta a mesma coisa: ninguém nunca mostrou o caminho, na ordem certa.',
-  'Eu não acredito em dom como pré-requisito. Acredito em método, repetição e paciência com a voz de cada um. Já vi gente que se achava desafinada sustentar a segunda voz em poucas semanas, não por talento novo, mas por treino certo.',
-  'No Instagram eu compartilho o que uso no dia a dia: testes de respiração, como achar a voz do soprano, microfone, retorno, ensaio. Aqui no site você encontra as minhas modalidades de trabalho, presenciais e online, e as ferramentas gratuitas de treino.',
+  'Sou Tinna Silva. Minha história com a música começou ainda na infância e, há mais de 20 anos, venho construindo uma trajetória dedicada à música e à harmonia vocal.',
+  'Cresci em um ambiente musical, acompanhando meus irmãos nos ensaios e participando desde cedo da vivência musical na igreja. Ao longo dessa caminhada, participei de gravações em estúdio, apresentações na Rede Record, casamentos e trabalhos com diferentes grupos vocais e ministérios de louvor. Atualmente, também atuo como back vocal de uma banda e realizo treinamentos e acompanhamentos vocais em diferentes lugares.',
+  'Meu trabalho vai além de distribuir vozes. Busco compreender a identidade, as características e as possibilidades de cada grupo, construindo desenhos harmônicos que respeitem sua realidade e capacidade vocal. Acredito na importância da preparação, dos detalhes e de uma construção musical feita com consciência e propósito.',
+  'A harmonia vocal é algo que faço com muito amor e que reconheço como um dom de Deus. Hoje, entendo que compartilhar aquilo que desenvolvi ao longo da minha caminhada também faz parte do meu propósito.',
 ];
 
 export const principios = [
   {
-    titulo: 'Harmonia não é dom',
+    titulo: 'Harmonia se aprende',
     descricao:
-      'É coordenação entre ouvido e voz. Coordenação se treina, em qualquer idade e com qualquer voz.',
+      'É coordenação entre ouvido e voz, e isso se treina em qualquer idade e com qualquer voz.',
   },
   {
     titulo: 'Cada voz e o grupo',

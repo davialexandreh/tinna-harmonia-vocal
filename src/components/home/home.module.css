@@ -334,29 +334,48 @@
 
 /* ---------- depoimentos ---------- */
 .depoimento {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+  padding: var(--space-8);
   background: var(--surface-card);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
-  overflow: hidden;
   box-shadow: var(--shadow-ambiente);
 }
 
-.videoPlaceholder {
-  aspect-ratio: 9 / 11;
-  background: linear-gradient(150deg, var(--surface-sunken), var(--surface-card));
-  display: grid;
-  place-items: center;
-  color: #fff;
+/* Aspa decorativa: o texto alternativo vazio tira ela do leitor de tela. */
+.depoimento blockquote::before {
+  content: '\201C';
+  content: '\201C' / '';
+  display: block;
+  height: var(--space-6);
+  font-family: var(--font-display);
+  font-size: 64px;
+  line-height: 1;
+  color: var(--brand-texto);
 }
 
-.depoimentoCorpo {
-  padding: var(--space-5);
+.depoimento blockquote {
+  margin: 0;
 }
 
-.depoimentoCorpo p {
-  font-size: 15px;
-  line-height: 1.55;
-  margin-bottom: var(--space-4);
+.depoimento blockquote p {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.depoimento blockquote p + p {
+  margin-top: var(--space-3);
+}
+
+/* Autor sempre no pé do cartão, mesmo quando a grade estica o cartão. */
+.autor {
+  margin-top: auto;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border-subtle);
 }
 
 .autor b {
@@ -367,6 +386,13 @@
 .autor span {
   font-size: 13px;
   color: var(--text-tertiary);
+}
+
+/* Duas colunas: o primeiro depoimento, o longo, ocupa a da esquerda inteira. */
+@media (min-width: 681px) {
+  .depoimentos > :first-child {
+    grid-row: span 2;
+  }
 }
 
 /* ---------- faq ---------- */
